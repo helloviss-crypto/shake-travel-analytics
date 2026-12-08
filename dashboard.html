@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>摇一摇去旅行 · 访问看板</title>
+<style>
+:root{
+  --paper:#FAF6EE; --paper2:#FFFDF8; --ink:#182730; --ink2:#4F5F66; --ink3:#8B938F;
+  --line:#E4DCCB; --line2:#F0E9DA; --accent:#C9603C; --sage:#6F8A6E; --gold:#B08A3E;
+  --serif:"Songti SC","STSong","Noto Serif SC",Georgia,serif;
+  --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB",sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.6;
+  background-image:radial-gradient(900px 520px at 10% -10%,#FFF7E8 0,rgba(255,247,232,0) 60%);}
+.wrap{max-width:1040px;margin:0 auto;padding:40px 22px 70px}
+.top{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-bottom:18px;border-bottom:1px solid var(--line)}
+h1{font-family:var(--serif);font-size:26px;margin:0;font-weight:600;letter-spacing:.01em}
+.sub{font-size:12px;color:var(--ink3);letter-spacing:.22em;text-transform:uppercase;margin-bottom:6px}
+.live{display:inline-flex;align-items:center;gap:7px;font-size:12px;color:var(--ink3)}
+.live i{width:7px;height:7px;border-radius:50%;background:var(--sage);box-shadow:0 0 0 4px rgba(111,138,110,.16)}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:24px}
+.kpi{background:var(--paper2);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.kpi .k{font-size:11.5px;color:var(--ink3);letter-spacing:.1em}
+.kpi .v{font-family:var(--serif);font-size:34px;line-height:1.2;margin-top:4px}
+.kpi .v small{font-size:13px;color:var(--ink3);font-family:var(--sans);margin-left:4px}
+.panel{background:var(--paper2);border:1px solid var(--line);border-radius:18px;padding:20px;margin-top:16px}
+.panel h2{font-family:var(--serif);font-size:16px;margin:0 0 14px;font-weight:600}
+.panel h2 em{font-style:normal;font-size:10.5px;letter-spacing:.2em;color:var(--ink3);text-transform:uppercase;margin-left:8px}
+.grid2{display:grid;grid-template-columns:1.35fr 1fr;gap:16px}
+.bars{display:flex;align-items:flex-end;gap:6px;height:150px}
+.bar{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:6px;min-width:0}
+.bar b{font-size:11px;color:var(--ink2);font-weight:500;font-variant-numeric:tabular-nums}
+.bar .col{width:100%;background:linear-gradient(180deg,#D98763,#C9603C);border-radius:4px 4px 2px 2px;min-height:2px;transition:height .3s}
+.bar span{font-size:9.5px;color:var(--ink3);white-space:nowrap;transform:scale(.92)}
+.rank{display:grid;gap:9px}
+.rank .row{display:grid;grid-template-columns:1fr auto;gap:8px;font-size:13px;align-items:center}
+.rank .bar2{grid-column:1/-1;height:4px;border-radius:2px;background:#EFE7D6;overflow:hidden}
+.rank .bar2 i{display:block;height:100%;background:var(--sage);border-radius:2px}
+.rank .n{color:var(--ink3);font-size:12px;font-variant-numeric:tabular-nums}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th{text-align:left;color:var(--ink3);font-weight:500;font-size:11px;letter-spacing:.08em;padding:6px 8px;border-bottom:1px solid var(--line)}
+td{padding:7px 8px;border-bottom:1px dashed var(--line2);color:var(--ink2)}
+td:first-child{color:var(--ink3);font-variant-numeric:tabular-nums;width:96px}
+.tag{display:inline-block;font-size:10.5px;padding:1px 7px;border-radius:999px;background:#EFE7D6;color:#7A6238}
+.tag.roll{background:#F4E0D6;color:#9A4F30}
+.gate{position:fixed;inset:0;background:rgba(24,39,48,.45);display:grid;place-items:center;padding:20px;z-index:9}
+.gate .box{background:var(--paper2);border-radius:18px;padding:26px;max-width:340px;width:100%;text-align:center}
+.gate h3{font-family:var(--serif);margin:0 0 6px;font-size:18px}
+.gate p{font-size:12.5px;color:var(--ink3);margin:0 0 14px}
+.gate input{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;font-size:14px;font-family:var(--sans);margin-bottom:10px}
+.gate button{width:100%;padding:11px;border:0;border-radius:10px;background:var(--ink);color:#FFF8EC;font-size:14px;cursor:pointer}
+.err{color:var(--accent);font-size:12px;min-height:16px;margin-bottom:8px}
+footer{margin-top:26px;font-size:11.5px;color:var(--ink3);line-height:1.9}
+@media(max-width:760px){
+  .kpis{grid-template-columns:repeat(2,1fr)}
+  .grid2{grid-template-columns:1fr}
+  .bars{height:120px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div>
+      <div class="sub">Shake to Wander</div>
+      <h1>访问看板</h1>
+    </div>
+    <div class="live"><i></i><span id="updated">加载中…</span></div>
+  </div>
+
+  <div class="kpis">
+    <div class="kpi"><div class="k">总浏览量</div><div class="v" id="kTotal">–</div></div>
+    <div class="kpi"><div class="k">独立访客</div><div class="v" id="kUnique">–</div></div>
+    <div class="kpi"><div class="k">今日浏览</div><div class="v" id="kToday">–<small id="kTodayU"></small></div></div>
+    <div class="kpi"><div class="k">摇动次数</div><div class="v" id="kRolls">–</div></div>
+  </div>
+
+  <div class="panel">
+    <h2>近 14 天 <em>Page views</em></h2>
+    <div class="bars" id="chart"></div>
+  </div>
+
+  <div class="grid2">
+    <div class="panel">
+      <h2>大家摇到了哪里 <em>Top destinations</em></h2>
+      <div class="rank" id="dests"></div>
+    </div>
+    <div class="panel">
+      <h2>流量从哪来 <em>Referrers</em></h2>
+      <div class="rank" id="refs"></div>
+      <h2 style="margin-top:20px">语言 <em>Language</em></h2>
+      <div class="rank" id="langs"></div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>最近记录 <em>Recent</em></h2>
+    <table>
+      <thead><tr><th>时间</th><th>事件</th><th>目的地</th><th>页面</th></tr></thead>
+      <tbody id="recent"></tbody>
+    </table>
+  </div>
+
+  <footer>
+    数据存在服务器本地 JSONL 文件里，不接第三方统计，不做用户画像，只保留匿名访客哈希。<br>
+    服务重新部署后数据目录可能被重置，需要长期留存请定期导出 <code>data/hits.jsonl</code>。
+  </footer>
+</div>
+
+<div class="gate" id="gate" hidden>
+  <div class="box">
+    <h3>需要访问密钥</h3>
+    <p>在看板地址后加 <code>?k=密钥</code>，或在此输入</p>
+    <input id="keyInput" type="password" placeholder="访问密钥" autocomplete="current-password">
+    <div class="err" id="gateErr"></div>
+    <button id="keyBtn">进入</button>
+  </div>
+</div>
+
+<script>
+const $ = s => document.querySelector(s);
+const LS = (() => {
+  try { localStorage.setItem('__p','1'); localStorage.removeItem('__p'); return localStorage; } catch(e){ return null; }
+})();
+const params = new URLSearchParams(location.search);
+const SC = params.get('sharecode') || '';
+let key = params.get('k') || (LS && LS.getItem('sw_dash_key')) || '';
+
+function setKey(k){ key = k; if (LS) LS.setItem('sw_dash_key', k); }
+
+async function load(){
+  if (!key) { $('#gate').hidden = false; return; }
+  try {
+    const qs = `k=${encodeURIComponent(key)}` + (SC ? `&sharecode=${encodeURIComponent(SC)}` : '');
+    const r = await fetch(`/api/stats?${qs}`);
+    if (r.status === 401) { $('#gate').hidden = false; $('#gateErr').textContent = '密钥不对'; return; }
+    const d = await r.json();
+    render(d);
+    $('#gate').hidden = true;
+  } catch (e) {
+    $('#updated').textContent = '连接失败';
+  }
+}
+
+function render(d){
+  $('#kTotal').textContent = d.total;
+  $('#kUnique').textContent = d.uniques;
+  $('#kToday').firstChild.nodeValue = d.today;
+  $('#kTodayU').textContent = d.todayUniques ? ` / ${d.todayUniques} 人` : '';
+  $('#kRolls').textContent = d.rolls;
+
+  const max = Math.max(1, ...d.series.map(s => s.pv));
+  $('#chart').innerHTML = d.series.map(s => `
+    <div class="bar" title="${s.day} · ${s.pv} 次浏览 / ${s.uv} 人">
+      <b>${s.pv || ''}</b>
+      <div class="col" style="height:${Math.round(s.pv / max * 100)}%"></div>
+      <span>${s.day}</span>
+    </div>`).join('');
+
+  const dmax = Math.max(1, ...d.topDest.map(x => x.n));
+  $('#dests').innerHTML = d.topDest.length ? d.topDest.map(x => `
+    <div class="row"><span>${x.name}</span><span class="n">${x.n}</span>
+      <div class="bar2"><i style="width:${Math.round(x.n / dmax * 100)}%"></i></div></div>`).join('')
+    : '<div class="row"><span style="color:var(--ink3)">还没有人摇过</span></div>';
+
+  const rmax = Math.max(1, ...d.topRef.map(x => x.n));
+  $('#refs').innerHTML = d.topRef.length ? d.topRef.map(x => `
+    <div class="row"><span>${x.name}</span><span class="n">${x.n}</span>
+      <div class="bar2"><i style="width:${Math.round(x.n / rmax * 100)}%"></i></div></div>`).join('')
+    : '<div class="row"><span style="color:var(--ink3)">暂无来源</span></div>';
+
+  const tot = Math.max(1, d.zh + d.en);
+  $('#langs').innerHTML = `
+    <div class="row"><span>中文</span><span class="n">${Math.round(d.zh / tot * 100)}%</span>
+      <div class="bar2"><i style="width:${Math.round(d.zh / tot * 100)}%"></i></div></div>
+    <div class="row"><span>English</span><span class="n">${Math.round(d.en / tot * 100)}%</span>
+      <div class="bar2"><i style="width:${Math.round(d.en / tot * 100)}%"></i></div></div>`;
+
+  $('#recent').innerHTML = d.recent.map(h => {
+    const t = new Date(h.t);
+    const ts = `${String(t.getMonth()+1).padStart(2,'0')}-${String(t.getDate()).padStart(2,'0')} ${String(t.getHours()).padStart(2,'0')}:${String(t.getMinutes()).padStart(2,'0')}`;
+    return `<tr><td>${ts}</td>
+      <td><span class="tag ${h.k === 'roll' ? 'roll' : ''}">${h.k === 'roll' ? '摇动' : '浏览'}</span></td>
+      <td>${h.d || '–'}</td><td>${h.p || '/'}</td></tr>`;
+  }).join('');
+
+  $('#updated').textContent = '更新于 ' + new Date().toLocaleTimeString('zh-CN', { hour12: false });
+}
+
+$('#keyBtn').addEventListener('click', () => {
+  const v = $('#keyInput').value.trim();
+  if (!v) return;
+  setKey(v); $('#gateErr').textContent = ''; load();
+});
+$('#keyInput').addEventListener('keydown', e => { if (e.key === 'Enter') $('#keyBtn').click(); });
+
+load();
+setInterval(load, 15000);
+</script>
+</body>
+</html>

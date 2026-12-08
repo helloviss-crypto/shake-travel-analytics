@@ -1,0 +1,9 @@
+{
+  "name": "shake-travel-analytics",
+  "version": "1.0.0",
+  "private": true,
+  "description": "摇一摇去旅行 · 访问统计与看板",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=18" }
+}
